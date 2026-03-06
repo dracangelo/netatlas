@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings - NetAtlas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <h1>Settings</h1>
+    <h2>Monitoring</h2>
+    <a href="{{ url_for('start_monitoring') }}">Start Monitoring</a>
+    <h2>Add Known Device</h2>
+    <form action="{{ url_for('add_known', mac='') }}" method="post">
+        <label for="mac">MAC Address:</label>
+        <input type="text" id="mac" name="mac" required>
+        <button type="submit">Add</button>
+    </form>
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</body>
+</html>

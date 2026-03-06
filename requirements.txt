@@ -1,0 +1,7 @@
+flask
+scapy
+netifaces
+requests
+flask-sqlalchemy
+zeroconf
+reportlab

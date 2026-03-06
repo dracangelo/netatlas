@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts - NetAtlas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="mb-0">
+                    <i class="fas fa-exclamation-triangle me-3"></i>Security Alerts
+                </h1>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-shield-alt me-2"></i>Recent Security Alerts</h5>
+            </div>
+            <div class="card-body">
+                {% if alerts %}
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-clock me-1"></i>Timestamp</th>
+                                <th><i class="fas fa-tag me-1"></i>Type</th>
+                                <th><i class="fas fa-message me-1"></i>Message</th>
+                                <th><i class="fas fa-exclamation-circle me-1"></i>Severity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for alert in alerts %}
+                            <tr class="alert-row">
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-clock text-muted me-2"></i>
+                                        <span>{{ alert.timestamp }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        {% if alert.type == 'suspicious' %}
+                                        <i class="fas fa-user-secret text-warning me-2"></i>
+                                        {% elif alert.type == 'new_device' %}
+                                        <i class="fas fa-plus-circle text-info me-2"></i>
+                                        {% elif alert.type == 'offline' %}
+                                        <i class="fas fa-wifi-slash text-secondary me-2"></i>
+                                        {% else %}
+                                        <i class="fas fa-info-circle text-primary me-2"></i>
+                                        {% endif %}
+                                        <span class="badge bg-secondary">{{ alert.type }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-message text-muted me-2"></i>
+                                        <span>{{ alert.message }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        {% if alert.severity == 'high' %}
+                                        <i class="fas fa-exclamation-triangle text-danger me-2"></i>
+                                        <span class="badge bg-danger">High</span>
+                                        {% elif alert.severity == 'medium' %}
+                                        <i class="fas fa-exclamation-circle text-warning me-2"></i>
+                                        <span class="badge bg-warning">Medium</span>
+                                        {% elif alert.severity == 'low' %}
+                                        <i class="fas fa-info-circle text-info me-2"></i>
+                                        <span class="badge bg-info">Low</span>
+                                        {% else %}
+                                        <i class="fas fa-minus-circle text-secondary me-2"></i>
+                                        <span class="badge bg-secondary">Unknown</span>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-check-circle fa-4x text-success mb-3"></i>
+                    <h4 class="text-success">No Security Alerts</h4>
+                    <p class="text-muted">Your network is currently secure with no active alerts.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+</html>
